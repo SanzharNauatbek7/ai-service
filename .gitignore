@@ -1,3 +1,21 @@
+# env
 .env
-.venv
+
+# python
 __pycache__/
+*.pyc
+
+# venv
+.venv/
+
+# databases
+*.db
+*.sqlite3
+app/chat.db
+chat.db
+app/chroma_db/
+chroma_db/
+
+# IDE
+.idea/
+.vscode/
