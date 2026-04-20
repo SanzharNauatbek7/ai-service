@@ -6,11 +6,13 @@ from app.services.scheduler_client import SchedulerClient
 import os
 
 
+from app.core.config import settings
+
 class AIAgent:
     def __init__(self, rag_service):
         self.rag = rag_service
         self.scheduler = SchedulerClient()
-        self.openai_api_key = os.getenv("OPENAI_API_KEY")
+        self.openai_api_key = settings.OPENAI_API_KEY
 
     # -----------------------
     # 🔹 MAIN PIPELINE

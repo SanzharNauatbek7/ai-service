@@ -1,32 +1,21 @@
-# app/core/config.py
-
 import os
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from dotenv import load_dotenv
 
+load_dotenv()
 
 class Settings(BaseSettings):
     APP_NAME: str = "AI Advisor Service"
 
-    # API
-    MAIN_API_URL: str = os.getenv("MAIN_API_URL", "http://localhost:5000")
+    MAIN_API_URL: str = "http://localhost:5000"
+    OPENAI_API_KEY: str
+    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/ai_service"
+    REDIS_URL: str = "redis://localhost:6379/0"
 
-    # OpenAI
-    OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY")
-
-    # Database
-    DATABASE_URL: str = os.getenv(
-        "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5432/ai_service"
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore"
     )
-
-    # Redis
-    REDIS_URL: str = os.getenv(
-        "REDIS_URL",
-        "redis://localhost:6379/0"
-    )
-
-    class Config:
-        env_file = ".env"
-
 
 settings = Settings()

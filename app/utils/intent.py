@@ -1,9 +1,9 @@
 # app/utils/intent.py
 
 from openai import OpenAI
-import os
+from app.core.config import settings
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
 
 def detect_intent(message: str):
